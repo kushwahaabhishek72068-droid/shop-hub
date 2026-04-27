@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ShopHub - Modern Ecommerce{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">🛍️ ShopHub</a>
+            <div class="nav-links">
+                {% if session.user_id %}
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/cart" class="nav-link cart-icon">
+                        🛒
+                        {% set cart_total = session.get('cart', {})|length %}
+                        {% if cart_total > 0 %}
+                        <span class="cart-count">{{ cart_total }}</span>
+                        {% endif %}
+                    </a>
+                    <div class="nav-link dropdown">
+                        👋 {{ session.user_name }}
+                        <div class="dropdown-content">
+                            <a href="/profile">👤 My Profile</a>
+                            <a href="/orders">📋 My Orders</a>
+                            <a href="/logout">🚪 Logout</a>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="/login" class="nav-link">Login</a>
+                    <a href="/register" class="nav-link">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    {% if session.user_id %}
+    <div class="search-container">
+        <form action="/search" method="get" class="search-box">
+            <input type="text" name="q" class="search-input" placeholder="Search products...">
+            <button type="submit" class="search-button">🔍 Search</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script>
+        function addToCart(productId, productName) {
+            fetch(`/add-to-cart/${productId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showNotification(`${productName} added to cart! 🎉`);
+                        const cartCount = document.querySelector('.cart-count');
+                        if (cartCount) {
+                            let count = parseInt(cartCount.textContent) || 0;
+                            cartCount.textContent = count + 1;
+                        }
+                    } else {
+                        showNotification('Please login first! 🔐', 'error');
+                        setTimeout(() => window.location.href = '/login', 1500);
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+        
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#10b981' : '#ef4444'};
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                z-index: 9999;
+                animation: slideIn 0.3s ease-out;
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+    </script>
+</body>
+</html>

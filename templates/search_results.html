@@ -1,0 +1,32 @@
+{% extends 'index.html' %}
+
+{% block content %}
+<div class="container">
+    <h2 class="section-title">🔍 Search Results for "{{ query }}"</h2>
+    <p style="margin-bottom: 20px; color: #888;">Found {{ count }} products</p>
+    
+    {% if products %}
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card" onclick="window.location.href='/product/{{ product.id }}'">
+            <div class="product-image">{{ product.image_icon }}</div>
+            <div class="product-info">
+                <div class="product-name">{{ product.name[:40] }}</div>
+                <div class="product-brand">{{ product.brand }}</div>
+                <div class="price">₹{{ product.price }} <span class="original-price">₹{{ product.original_price }}</span> <span class="discount">{{ product.discount }}% off</span></div>
+                <div class="rating"><span class="stars">⭐ {{ product.rating }}</span> <span class="reviews">({{ product.reviews }})</span></div>
+                <div class="delivery">🚚 Free • {{ product.delivery_days }} days</div>
+                <button class="add-btn" onclick="event.stopPropagation(); addToCart({{ product.id }}, '{{ product.name }}')">Add to Cart 🛒</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 50px;">
+        <h3>😢 No products found</h3>
+        <p>Try searching with different keywords</p>
+        <a href="/" style="background: #ff4757; color: white; padding: 10px 20px; text-decoration: none; border-radius: 8px; display: inline-block; margin-top: 20px;">Back to Home</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

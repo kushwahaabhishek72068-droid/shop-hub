@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - ShopHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .confirmation-card {
+            background: white;
+            max-width: 600px;
+            margin: 2rem;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            color: #10b981;
+            margin-bottom: 1rem;
+        }
+        
+        .order-details {
+            background: #f5f5f5;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .delivery-date {
+            background: #d1fae5;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            color: #065f46;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            margin: 0.5rem;
+        }
+        
+        .btn-green {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="confirmation-card">
+        <div class="success-icon">🎉</div>
+        <h1>Order Placed Successfully!</h1>
+        <p>Thank you for shopping with ShopHub</p>
+        
+        <div class="order-details">
+            <div class="detail-row">
+                <strong>Order ID:</strong>
+                <span>#{{ range(100000,999999) | random }}</span>
+            </div>
+            <div class="detail-row">
+                <strong>Name:</strong>
+                <span>{{ order.name }}</span>
+            </div>
+            <div class="detail-row">
+                <strong>Phone:</strong>
+                <span>{{ order.phone }}</span>
+            </div>
+            <div class="detail-row">
+                <strong>Address:</strong>
+                <span>{{ order.address }}, {{ order.city }} - {{ order.pincode }}</span>
+            </div>
+            <div class="detail-row">
+                <strong>Total Amount:</strong>
+                <span>₹{{ "{:,.0f}".format(order.total) }}</span>
+            </div>
+        </div>
+        
+        <div class="delivery-date">
+            🚚 Expected Delivery Date: <strong>{{ order.delivery_date }}</strong>
+        </div>
+        
+        <a href="/save-order" class="btn btn-green">📋 View My Orders</a>
+        <a href="/" class="btn">Continue Shopping 🛍️</a>
+    </div>
+</body>
+</html>

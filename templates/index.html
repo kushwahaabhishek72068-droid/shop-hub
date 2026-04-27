@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub - Best Online Shopping Store in India</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+        }
+        
+        /* Header */
+        .header {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff4757;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: #2ed573;
+        }
+        
+        .search-form {
+            flex: 1;
+            max-width: 500px;
+            display: flex;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px 0 0 8px;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        .search-input:focus {
+            border-color: #ff4757;
+        }
+        
+        .search-btn {
+            padding: 12px 25px;
+            background: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .cart-link {
+            position: relative;
+            text-decoration: none;
+            font-size: 24px;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -15px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 12px;
+            min-width: 18px;
+            text-align: center;
+        }
+        
+        /* Categories */
+        .categories {
+            background: white;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .categories-list {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        
+        .category-item {
+            text-decoration: none;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        
+        .category-item:hover {
+            background: #ff4757;
+            color: white;
+        }
+        
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 20px 0;
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        /* Products */
+        .section-title {
+            font-size: 28px;
+            margin: 30px 0 20px;
+            color: #333;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            height: 220px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            height: 40px;
+            overflow: hidden;
+        }
+        
+        .product-brand {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+        
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff4757;
+            margin-bottom: 5px;
+        }
+        
+        .original-price {
+            font-size: 12px;
+            color: #888;
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+        
+        .discount {
+            font-size: 12px;
+            color: #2ed573;
+            margin-left: 8px;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .stars {
+            color: #ffc107;
+            font-size: 12px;
+        }
+        
+        .reviews {
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .delivery {
+            font-size: 11px;
+            color: #2ed573;
+            margin-bottom: 12px;
+        }
+        
+        .add-btn {
+            width: 100%;
+            padding: 10px;
+            background: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .add-btn:hover {
+            background: #ff6b81;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #2f3542;
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .footer h3 {
+            margin-bottom: 15px;
+        }
+        
+        .footer a {
+            color: #aaa;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            .search-form {
+                width: 100%;
+                max-width: 100%;
+            }
+            .hero h1 {
+                font-size: 24px;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="logo">🛍️ Shop<span>Hub</span></a>
+                <form action="/search" method="get" class="search-form">
+                    <input type="text" name="q" class="search-input" placeholder="Search for products... (iPhone, Shoes, Laptop)" required>
+                    <button type="submit" class="search-btn">🔍 Search</button>
+                </form>
+                <a href="/cart" class="cart-link">
+                    🛒
+                    {% if session.cart %}
+                    <span class="cart-count">{{ session.cart|length }}</span>
+                    {% endif %}
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="categories">
+        <div class="container">
+            <div class="categories-list">
+                <a href="/" class="category-item">🔥 All</a>
+                <a href="/category/Electronics" class="category-item">📱 Electronics</a>
+                <a href="/category/Fashion" class="category-item">👕 Fashion</a>
+                <a href="/category/Footwear" class="category-item">👟 Footwear</a>
+                <a href="/category/Home & Kitchen" class="category-item">🏠 Home</a>
+                <a href="/category/Beauty" class="category-item">💄 Beauty</a>
+                <a href="/category/Sports" class="category-item">⚽ Sports</a>
+                <a href="/category/Books" class="category-item">📚 Books</a>
+                <a href="/category/Kids" class="category-item">🧸 Kids</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="hero">
+            <h1>Biggest Sale of the Year! 🎉</h1>
+            <p>Up to 80% OFF on all products | Free Shipping | COD Available</p>
+        </div>
+        
+        <h2 class="section-title">🔥 Featured Products</h2>
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card" onclick="window.location.href='/product/{{ product.id }}'">
+                <div class="product-image">{{ product.image_icon }}</div>
+                <div class="product-info">
+                    <div class="product-name">{{ product.name[:40] }}</div>
+                    <div class="product-brand">{{ product.brand }}</div>
+                    <div class="price">
+                        ₹{{ product.price }}
+                        <span class="original-price">₹{{ product.original_price }}</span>
+                        <span class="discount">{{ product.discount }}% off</span>
+                    </div>
+                    <div class="rating">
+                        <span class="stars">⭐ {{ product.rating }}</span>
+                        <span class="reviews">({{ product.reviews }})</span>
+                    </div>
+                    <div class="delivery">🚚 Free • {{ product.delivery_days }} days</div>
+                    <button class="add-btn" onclick="event.stopPropagation(); addToCart({{ product.id }}, '{{ product.name }}')">
+                        Add to Cart 🛒
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>ShopHub</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Careers</a>
+                </div>
+                <div>
+                    <h3>Policy</h3>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Return Policy</a>
+                </div>
+                <div>
+                    <h3>Help</h3>
+                    <a href="#">Payments</a>
+                    <a href="#">Shipping</a>
+                    <a href="#">FAQ</a>
+                </div>
+                <div>
+                    <h3>Connect</h3>
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function addToCart(productId, productName) {
+            fetch(`/add-to-cart/${productId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showMessage(`${productName} added to cart! 🎉`);
+                        location.reload();
+                    }
+                });
+        }
+        
+        function showMessage(msg) {
+            let div = document.createElement('div');
+            div.textContent = msg;
+            div.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: #2ed573;
+                color: white;
+                padding: 12px 24px;
+                border-radius: 8px;
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+            `;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 3000);
+        }
+    </script>
+</body>
+</html>

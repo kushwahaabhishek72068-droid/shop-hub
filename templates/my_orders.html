@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - ShopHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+        }
+        
+        .header {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff4757;
+            text-decoration: none;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        h1 {
+            margin-bottom: 30px;
+        }
+        
+        .order-card {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .order-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .order-status {
+            background: #2ed573;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        .order-body {
+            padding: 20px;
+        }
+        
+        .delivery-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .order-items {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 15px;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+        
+        .order-total {
+            text-align: right;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #e0e0e0;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .track-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        
+        .empty-orders {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 12px;
+        }
+        
+        .btn {
+            background: #ff4757;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="/" class="logo">🛍️ ShopHub</a>
+        <a href="/" style="color: #ff4757;">Continue Shopping</a>
+    </div>
+    
+    <div class="container">
+        <h1>📋 My Orders</h1>
+        
+        {% if orders %}
+            {% for order in orders %}
+            <div class="order-card">
+                <div class="order-header">
+                    <div>
+                        <strong>{{ order.order_id }}</strong><br>
+                        <small>{{ order.order_date }}</small>
+                    </div>
+                    <div class="order-status">✓ {{ order.status }}</div>
+                </div>
+                
+                <div class="order-body">
+                    <div class="delivery-info">
+                        <div>🚚 Delivery by: <strong>{{ order.delivery_date }}</strong></div>
+                        <div>📍 {{ order.name }}, {{ order.address }}, {{ order.city }} - {{ order.pincode }}</div>
+                        <div>📞 {{ order.phone }}</div>
+                    </div>
+                    
+                    <div class="order-items">
+                        <strong>Items:</strong>
+                        {% for pid, qty in order.items.items() %}
+                        <div class="order-item">
+                            <span>Product #{{ pid }}</span>
+                            <span>Qty: {{ qty }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="order-total">
+                        Total: ₹{{ order.total }}
+                    </div>
+                    
+                    <button class="track-btn" onclick="window.location.href='/order-tracking/{{ order.order_id }}'">
+                        Track Order 📍
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-orders">
+                <div style="font-size: 64px;">📦</div>
+                <h2>No orders yet!</h2>
+                <p>You haven't placed any orders</p>
+                <a href="/" class="btn">Start Shopping 🛍️</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

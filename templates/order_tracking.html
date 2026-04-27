@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - ShopHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+        }
+        
+        .header {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff4757;
+            text-decoration: none;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        
+        .tracking-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .order-id {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .tracking-steps {
+            margin: 30px 0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .step-icon {
+            font-size: 30px;
+            margin-right: 15px;
+        }
+        
+        .step.completed {
+            background: #e8f5e9;
+            color: #2ed573;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #ff4757;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="/" class="logo">🛍️ ShopHub</a>
+        <a href="/my-orders">← My Orders</a>
+    </div>
+    
+    <div class="container">
+        <div class="tracking-card">
+            <h1>📦 Track Your Order</h1>
+            
+            <div class="order-id">
+                Order ID: <strong>{{ order.order_id }}</strong>
+            </div>
+            
+            <div class="tracking-steps">
+                <div class="step completed">
+                    <div class="step-icon">✅</div>
+                    <div>Order Confirmed</div>
+                </div>
+                <div class="step completed">
+                    <div class="step-icon">🏭</div>
+                    <div>Order Processed</div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">🚚</div>
+                    <div>Shipped</div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">🚚</div>
+                    <div>Out for Delivery</div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">🏠</div>
+                    <div>Delivered</div>
+                </div>
+            </div>
+            
+            <div class="delivery-date">
+                🚚 Expected Delivery: <strong>{{ order.delivery_date }}</strong>
+            </div>
+            
+            <a href="/my-orders" class="btn">Back to Orders</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="orders-container">
+    <h2>📋 My Orders</h2>
+    
+    {% if orders %}
+        {% for order in orders %}
+        <div class="order-card">
+            <div class="order-header">
+                <div>
+                    <strong>Order #{{ order.id }}</strong>
+                    <span class="order-date">{{ order.created_at.strftime('%B %d, %Y at %I:%M %p') }}</span>
+                </div>
+                <div>
+                    <span class="order-status {{ order.status.lower() }}">{{ order.status }}</span>
+                </div>
+            </div>
+            
+            <div class="order-items">
+                {% for item in order.items %}
+                <div class="order-item">
+                    <div class="item-info">
+                        <span class="item-name">{{ item[2] }}</span>
+                        <span class="item-quantity">Qty: {{ item[0] }}</span>
+                    </div>
+                    <div class="item-price">₹{{ "%.2f"|format(item[1] * item[0]) }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div class="order-footer">
+                <div class="order-total">
+                    Total Amount: ₹{{ "%.2f"|format(order.total_amount) }}
+                </div>
+                {% if order.status == 'Pending' %}
+                <button class="track-btn" onclick="trackOrder({{ order.id }})">Track Order 📍</button>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📦</div>
+            <h3>No orders yet</h3>
+            <p>Start shopping to see your orders here!</p>
+            <a href="/" class="continue-btn">Start Shopping 🛍️</a>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+function trackOrder(orderId) {
+    alert(`Tracking order #${orderId}\nYour order is being processed. You will receive updates soon!`);
+}
+</script>
+{% endblock %}

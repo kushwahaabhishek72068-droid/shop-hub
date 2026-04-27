@@ -1,0 +1,23 @@
+{% extends 'index.html' %}
+
+{% block content %}
+<div class="container">
+    <h2 class="section-title">{{ category }} Products ({{ count }})</h2>
+    
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card" onclick="window.location.href='/product/{{ product.id }}'">
+            <div class="product-image">{{ product.image_icon }}</div>
+            <div class="product-info">
+                <div class="product-name">{{ product.name[:40] }}</div>
+                <div class="product-brand">{{ product.brand }}</div>
+                <div class="price">₹{{ product.price }} <span class="original-price">₹{{ product.original_price }}</span> <span class="discount">{{ product.discount }}% off</span></div>
+                <div class="rating"><span class="stars">⭐ {{ product.rating }}</span> <span class="reviews">({{ product.reviews }})</span></div>
+                <div class="delivery">🚚 Free • {{ product.delivery_days }} days</div>
+                <button class="add-btn" onclick="event.stopPropagation(); addToCart({{ product.id }}, '{{ product.name }}')">Add to Cart 🛒</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
